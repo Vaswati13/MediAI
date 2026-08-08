@@ -336,7 +336,7 @@ function Reports() {
 
                     <div className="flex gap-2">
                       <button
-                        onClick={() => window.open(`http://localhost:5000${report.file_url}`, "_blank")}
+                        onClick={() => window.open(`${import.meta.env.VITE_API_URL}${report.file_url}`, "_blank")}
                         className="w-10 h-10 rounded-xl bg-white text-gray-600 flex items-center justify-center hover:text-primary hover:bg-soft-bg transition-colors shadow-sm border border-gray-100"
                         title="View File"
                       >
@@ -355,7 +355,7 @@ function Reports() {
                       <button
                         onClick={() => {
                           const filename = report.file_url.split("/").pop();
-                          window.open(`http://localhost:5000/reports/download/${filename}`, "_blank");
+                          window.open(`${import.meta.env.VITE_API_URL}/reports/download/${filename}`, "_blank");
                         }}
                         className="w-10 h-10 rounded-xl bg-gray-900 text-white flex items-center justify-center hover:bg-gray-800 transition-colors shadow-sm"
                         title="Download Report"

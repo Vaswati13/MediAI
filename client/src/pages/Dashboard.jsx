@@ -56,7 +56,8 @@ function Dashboard() {
     try {
       setAnalyzingId(report.id);
       const res = await axios.post(
-        `http://localhost:5000/analysis/${report.id}`,
+        `${import.meta.env.VITE_API_URL}/analysis/${report.id}`,
+
         {}
       );
 
@@ -254,12 +255,12 @@ function Dashboard() {
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <button onClick={() => window.open(`http://localhost:5000${report.file_url}`, "_blank")} className="p-2.5 text-gray-500 hover:text-primary hover:bg-soft-bg rounded-xl transition-colors" title="View">
+                      <button onClick={() => window.open(`${import.meta.env.VITE_API_URL}${report.file_url}`, "_blank")} className="p-2.5 text-gray-500 hover:text-primary hover:bg-soft-bg rounded-xl transition-colors" title="View">
                         <Eye size={18} />
                       </button>
                       <button onClick={() => {
                         const filename = report.file_url.split("/").pop();
-                        window.open(`http://localhost:5000/reports/download/${filename}`, "_blank");
+                        window.open(`${import.meta.env.VITE_API_URL}/reports/download/${filename}`, "_blank");
                       }} className="p-2.5 text-gray-500 hover:text-primary hover:bg-soft-bg rounded-xl transition-colors" title="Download">
                         <Download size={18} />
                       </button>

@@ -124,10 +124,10 @@ function CompareReports() {
       setError(null);
       setComparisonResult(null);
 
-      const res = await axios.post("http://localhost:5000/analysis/compare", {
+      const res = await axios.post`${import.meta.env.VITE_API_URL}/prescription/upload`, {
         reportId1,
         reportId2
-      });
+      };
 
       if (res.data.success && res.data.comparison) {
         setComparisonResult(res.data.comparison);
@@ -153,7 +153,7 @@ function CompareReports() {
 
     try {
       const summaryContext = comparisonResult?.comparisonSummary || "Comparison between baseline and latest report.";
-      const res = await axios.post("http://localhost:5000/analysis/chat", {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/analysis/chat`, {
         message: `[Context: Report Comparison Summary: ${summaryContext}] ${userText}`,
         language: "English",
         patientId

@@ -189,7 +189,9 @@ function Chatbot() {
           text: msg.text,
         }));
 
-      const res = await axios.post("http://localhost:5000/analysis/chat", {
+      const res = await axios.post(
+  `${import.meta.env.VITE_API_URL}/analysis/chat`,
+   {
         message: messageText,
         language: language,
         history: history,

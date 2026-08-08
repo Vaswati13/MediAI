@@ -132,7 +132,7 @@ function FollowUp() {
           const latestReport = reports[0];
 
           const res = await axios.post(
-            `http://localhost:5000/analysis/${latestReport.id}`,
+            `${import.meta.env.VITE_API_URL}/analysis/${latestReport.id}`,
             {}
           );
 
@@ -306,7 +306,7 @@ function FollowUp() {
       setSymptomAnalysis(null);
 
       const res = await axios.post(
-        "http://localhost:5000/analysis/symptoms",
+        `${import.meta.env.VITE_API_URL}/analysis/symptoms`,
         {
           symptoms: activeSymptoms,
           patientId,

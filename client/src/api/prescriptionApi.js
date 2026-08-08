@@ -2,7 +2,7 @@ import axios from "axios";
 
 export const uploadPrescription = async (formData) => {
   const res = await axios.post(
-    "http://localhost:5000/prescription/upload",
+  `${import.meta.env.VITE_API_URL}/prescription/upload`,
     formData,
     {
       headers: {
