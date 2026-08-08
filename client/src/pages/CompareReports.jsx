@@ -124,10 +124,13 @@ function CompareReports() {
       setError(null);
       setComparisonResult(null);
 
-      const res = await axios.post`${import.meta.env.VITE_API_URL}/prescription/upload`, {
-        reportId1,
-        reportId2
-      };
+      const res = await axios.post(
+  `${import.meta.env.VITE_API_URL}/prescription/upload`,
+  {
+    reportId1,
+    reportId2
+  }
+);
 
       if (res.data.success && res.data.comparison) {
         setComparisonResult(res.data.comparison);
